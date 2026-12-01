@@ -1,0 +1,5 @@
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccopLDXC.o: warning: relocation against `internal' in read-only section `.text'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccopLDXC.o: in function `main':
+private_state.c:(.text+0x10): undefined reference to `internal'
+/usr/bin/x86_64-linux-gnu-ld.bfd: warning: creating DT_TEXTREL in a PIE
+collect2: error: ld returned 1 exit status

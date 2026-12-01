@@ -1,0 +1,22 @@
+experiments/unsafe/as_string.c: In function ‘main’:
+experiments/unsafe/as_string.c:11:21: warning: format ‘%s’ expects argument of type ‘char *’, but argument 2 has type ‘short int *’ [-Wformat=]
+   11 |     printf("short: %s\n", shorts);
+      |                    ~^     ~~~~~~
+      |                     |     |
+      |                     |     short int *
+      |                     char *
+      |                    %hn
+experiments/unsafe/as_string.c:12:19: warning: format ‘%s’ expects argument of type ‘char *’, but argument 2 has type ‘int *’ [-Wformat=]
+   12 |     printf("int: %s\n", integers);
+      |                  ~^     ~~~~~~~~
+      |                   |     |
+      |                   |     int *
+      |                   char *
+      |                  %ls
+experiments/unsafe/as_string.c:13:34: warning: format ‘%s’ expects argument of type ‘char *’, but argument 2 has type ‘long long unsigned int *’ [-Wformat=]
+   13 |     printf("unsigned long long: %s\n", wide);
+      |                                 ~^     ~~~~
+      |                                  |     |
+      |                                  |     long long unsigned int *
+      |                                  char *
+      |                                 %lln

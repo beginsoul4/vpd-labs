@@ -1,0 +1,15 @@
+main.i: extern unsigned long global_runs;
+main_no_lines.i: line markers absent; includes expanded
+main.s:
+main:
+.LFB4:
+	.cfi_startproc
+	endbr64
+	pushq	%rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	movq	%rsp, %rbp
+	.cfi_def_cfa_register 6
+	subq	$112, %rsp
+	movl	%edi, -100(%rbp)
+	movq	%rsi, -112(%rbp)

@@ -1,0 +1,86 @@
+mkdir -p build
+gcc -std=c17 -Wall -Wextra -Wpedantic -finput-charset=UTF-8 -fexec-charset=UTF-8 strings/ascii.c -o build/ascii
+gcc -std=c17 -Wall -Wextra -Wpedantic -finput-charset=UTF-8 -fexec-charset=UTF-8 strings/utf8.c -o build/utf8
+gcc -std=c17 -Wall -Wextra -Wpedantic -finput-charset=UTF-8 -fexec-charset=UTF-8 strings/types.c -o build/types
+gcc -std=c17 -Wall -Wextra -Wpedantic -finput-charset=UTF-8 -fexec-charset=UTF-8 strings/identifiers.c -o build/identifiers
+
+=== ascii ===
+Hello: sizeof=6, strlen=5
+Index  Symbol  Decimal  Hex
+    0  H            72  48
+    1  e           101  65
+    2  l           108  6C
+    3  l           108  6C
+    4  o           111  6F
+    5  \0            0  00
+
+=== utf8 ===
+Hello	strlen=5	sizeof=6	hex: 48 65 6C 6C 6F
+Привет	strlen=12	sizeof=13	hex: D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82
+ёж	strlen=4	sizeof=5	hex: D1 91 D0 B6
+大学	strlen=6	sizeof=7	hex: E5 A4 A7 E5 AD A6
+😳	strlen=4	sizeof=5	hex: F0 9F 98 B3
+
+=== types ===
+Hello with char: 5 bytes
+Hello with short: 10 bytes
+Hello with int: 20 bytes
+Hello with unsigned long long: 40 bytes
+CHAR_BIT=8
+int/long/long long: 4/8/8 bytes
+uint8_t: 1 bytes
+uint16_t: 2 bytes
+uint32_t: 4 bytes
+uint64_t: 8 bytes
+uint_least32_t: 4 bytes
+uint_fast32_t: 8 bytes
+sizeof(wchar_t)=4
+Hello: sizeof=24, wcslen=5
+Привет: sizeof=28, wcslen=6
+
+=== identifiers ===
+C: студент=19, 学生=304
+
+=== encoding.py ===
+Hello: 5 кодовых точек
+  utf-8      5 байт  48 65 6c 6c 6f
+  utf-32-le 20 байт  48 00 00 00 65 00 00 00 6c 00 00 00 6c 00 00 00 6f 00 00 00
+  utf-32-be 20 байт  00 00 00 48 00 00 00 65 00 00 00 6c 00 00 00 6c 00 00 00 6f
+Привет: 6 кодовых точек
+  utf-8     12 байт  d0 9f d1 80 d0 b8 d0 b2 d0 b5 d1 82
+  utf-32-le 24 байт  1f 04 00 00 40 04 00 00 38 04 00 00 32 04 00 00 35 04 00 00 42 04 00 00
+  utf-32-be 24 байт  00 00 04 1f 00 00 04 40 00 00 04 38 00 00 04 32 00 00 04 35 00 00 04 42
+ёж: 2 кодовых точек
+  utf-8      4 байт  d1 91 d0 b6
+  utf-32-le  8 байт  51 04 00 00 36 04 00 00
+  utf-32-be  8 байт  00 00 04 51 00 00 04 36
+大学: 2 кодовых точек
+  utf-8      6 байт  e5 a4 a7 e5 ad a6
+  utf-32-le  8 байт  27 59 00 00 66 5b 00 00
+  utf-32-be  8 байт  00 00 59 27 00 00 5b 66
+😳: 1 кодовых точек
+  utf-8      4 байт  f0 9f 98 b3
+  utf-32-le  4 байт  33 f6 01 00
+  utf-32-be  4 байт  00 01 f6 33
+
+大学 в UTF-32 с BOM: ff fe 00 00 27 59 00 00 66 5b 00 00
+
+B8 в Windows-1251: ё
+B8 в UTF-8: ошибка декодирования (invalid start byte)
+ё в cp1251: b8
+ё в utf-8: d1 91
+ё в utf-32-le: 51 04 00 00
+
+М3О-304БВ-26: U+041C U+0033 U+041E
+M3O-304БВ-26: U+004D U+0033 U+004F
+Строки равны: False
+Python: студент=19, 学生=304
+
+=== base64_demo.py ===
+大学 → e5 a4 a7 e5 ad a6 → 5aSn5a2m → e5 a4 a7 e5 ad a6 → 大学
+Длина UTF-8: 6 байт. Длина Base64: 8 знаков ASCII.
+b'A' → QQ==
+b'AB' → QUI=
+b'ABC' → QUJD
+Base64:    +//vAQI=
+Base64URL: -__vAQI=

@@ -1,0 +1,19 @@
+experiments/unsafe/uninitialized.c: In function ‘main’:
+experiments/unsafe/uninitialized.c:9:5: warning: ‘reals’ is used uninitialized [-Wuninitialized]
+    9 |     printf("char=%d int=%d double=%f\n", (int)chars[0], integers[0], reals[0]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+experiments/unsafe/uninitialized.c:7:12: note: ‘reals’ declared here
+    7 |     double reals[25];
+      |            ^~~~~
+experiments/unsafe/uninitialized.c:9:5: warning: ‘integers’ is used uninitialized [-Wuninitialized]
+    9 |     printf("char=%d int=%d double=%f\n", (int)chars[0], integers[0], reals[0]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+experiments/unsafe/uninitialized.c:6:9: note: ‘integers’ declared here
+    6 |     int integers[25];
+      |         ^~~~~~~~
+experiments/unsafe/uninitialized.c:9:52: warning: ‘chars’ is used uninitialized [-Wuninitialized]
+    9 |     printf("char=%d int=%d double=%f\n", (int)chars[0], integers[0], reals[0]);
+      |                                               ~~~~~^~~
+experiments/unsafe/uninitialized.c:5:10: note: ‘chars’ declared here
+    5 |     char chars[304];
+      |          ^~~~~

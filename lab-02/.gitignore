@@ -1,0 +1,17 @@
+/build/
+/vpd_lab2
+*.o
+*.i
+*.s
+!/lab01/asm/assembler.s
+/lab01/c/main
+/lab01/cpp/main
+/lab01/rust/main
+/lab01/asm/assembler
+/lab01/java/*.class
+/lab01/typescript/dist/
+/lab01/csharp/bin/
+/lab01/csharp/obj/
+/lab01/fsharp/bin/
+/lab01/fsharp/obj/
+__pycache__/

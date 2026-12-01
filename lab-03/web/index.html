@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ВПД 3 — проверка формы и разбор URI</title>
+  <script src="validation.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f0f4f3; color: #152820; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 62rem; margin: auto; padding: 2rem 1rem; }
+    h1 { margin: 0 0 .4rem; line-height: 1.15; }
+    .intro, small { color: #40594e; }
+    section { margin-block: 1rem; border: 1px solid #c9d8d1; background: #fff; padding: 1.2rem; border-radius: .8rem; }
+    h2 { margin: 0 0 .8rem; }
+    form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
+    label { display: grid; gap: .2rem; font-weight: 600; }
+    label small { font-weight: 400; }
+    input { width: 100%; color: inherit; background: #fff; border: 1px solid #81978b; border-radius: .35rem; padding: .5rem; font: inherit; }
+    button { justify-self: start; border: 0; border-radius: .35rem; padding: .6rem 1rem; color: #fff; background: #205a44; font: 600 1rem system-ui; cursor: pointer; }
+    :focus-visible { outline: 3px solid #308969; outline-offset: 3px; }
+    [aria-invalid="true"] { border: 2px solid #aa3434; }
+    .wide { grid-column: 1 / -1; }
+    #feedback { margin: .2rem 0 0; }
+    pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; background: #f0f4f3; padding: .75rem; border-radius: .35rem; }
+    @media (max-width: 37rem) { form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Проверка формы и разбор URI</h1>
+  <p class="intro">ВПД 3. Панаитов Павел Ильич, М3О-104БВ-26, № 19.</p>
+  <section aria-labelledby="form-heading">
+    <h2 id="form-heading">Проверка полей</h2>
+    <form id="student-form" novalidate>
+      <label>ФИО <input name="fullName" value="Панаитов Павел Ильич"></label>
+      <label>Группа <input name="group" value="М3О-104БВ-26"><small>М и О должны быть кириллическими.</small></label>
+      <label>Телефон <input type="tel" name="phone" value="+7 (999) 123-45-67"></label>
+      <label>E-mail <input type="email" name="email" value="student@example.org"><small>Проверяется учебный формат адреса.</small></label>
+      <label>Дата <input name="date" value="2026-02-28"><small>Формат YYYY-MM-DD. Дата должна существовать.</small></label>
+      <label class="wide">URI <input type="url" name="uri" spellcheck="false"></label>
+      <button type="submit">Проверить</button>
+      <p class="wide" id="feedback" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section aria-labelledby="uri-heading">
+    <h2 id="uri-heading">Из чего состоит URI</h2>
+    <pre id="uri-parts"></pre>
+  </section>
+  <section aria-labelledby="encoding-heading">
+    <h2 id="encoding-heading">Percent-encoding</h2>
+    <pre id="encoded-group"></pre>
+    <p>Здесь байты кириллицы записаны как <code>%HH</code> внутри URI. В HTML числовая ссылка обозначает символ. Base64 представляет произвольные байты ограниченным набором ASCII-знаков.</p>
+  </section>
+</main>
+</body>
+</html>

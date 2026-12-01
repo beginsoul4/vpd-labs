@@ -1,0 +1,4 @@
+const=304 macro=304
+BAD_SQUARE(2 + 3)=11
+GOOD_SQUARE(2 + 3)=25
+stringify=MAI304 token pasting=304

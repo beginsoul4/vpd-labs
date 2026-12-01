@@ -1,0 +1,506 @@
+$ uname -srmo
+exit=0
+
+$ cat /etc/os-release
+exit=0
+
+$ gcc --version
+exit=0
+
+$ make --version
+exit=0
+
+$ cmake --version
+exit=0
+
+$ make -j2 all release experiments
+exit=0
+
+$ ./build/experiments/types
+exit=0
+
+$ ./build/experiments/arrays
+exit=0
+
+$ ./build/experiments/ascii
+exit=0
+
+$ ./build/experiments/operators
+exit=0
+
+$ ./build/experiments/macros
+exit=0
+
+$ ./build/experiments/macros_debug
+exit=0
+DEBUG: macro enabled
+
+$ ./build/experiments/foreach
+exit=0
+
+$ ./build/experiments/foreach_cpp
+exit=0
+
+$ ./build/experiments/io
+exit=0
+
+$ ./build/experiments/io
+exit=1
+Invalid int input
+
+$ ./build/experiments/io
+exit=1
+Invalid unsigned int input
+
+$ ./build/experiments/io
+exit=1
+Invalid double input
+
+$ gcc -std=c17 -E main.c -o build/manual/main.i
+exit=0
+
+$ gcc -std=c17 -E -P main.c -o build/manual/main_no_lines.i
+exit=0
+
+$ gcc -std=c17 -O0 -S main.c -o build/manual/main.s
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -O0 -c main.c -o build/manual/main.o
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -O0 -c device.c -o build/manual/device.o
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -O0 -c timer.c -o build/manual/timer.o
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -O0 -c types.c -o build/manual/types.o
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -O0 -c experiments/arrays.c -o build/manual/arrays.o
+exit=0
+
+$ gcc build/manual/main.o build/manual/device.o build/manual/timer.o build/manual/types.o build/manual/arrays.o -o build/manual/vpd_lab2
+exit=0
+
+$ cmake -S . -B build/cmake -DCMAKE_BUILD_TYPE=Debug
+exit=0
+
+$ cmake --build build/cmake --parallel 2
+exit=0
+
+$ ./vpd_lab2 100000
+exit=0
+
+$ ./build/manual/vpd_lab2 100000
+exit=0
+
+$ ./build/cmake/vpd_lab2 100000
+exit=0
+
+$ ./vpd_lab2 99999
+exit=1
+Usage: ./vpd_lab2 [values_per_stage: 100000..10000000000]
+
+$ ./vpd_lab2 -100000
+exit=1
+Usage: ./vpd_lab2 [values_per_stage: 100000..10000000000]
+
+$ ./vpd_lab2 100000x
+exit=1
+Usage: ./vpd_lab2 [values_per_stage: 100000..10000000000]
+
+$ ./vpd_lab2 10000000001
+exit=1
+Usage: ./vpd_lab2 [values_per_stage: 100000..10000000000]
+
+$ gcc -std=c90 -Wall -Wextra -Wpedantic experiments/standards/standard_probe.c -o build/standards/probe
+exit=0
+
+$ ./build/standards/probe
+exit=0
+
+$ gcc -std=c90 -Wall -Wextra -pedantic-errors experiments/standards/c99_for.c -o build/standards/feature
+exit=1
+experiments/standards/c99_for.c: In function ‘main’:
+experiments/standards/c99_for.c:4:5: error: ‘for’ loop initial declarations are only allowed in C99 or C11 mode
+    4 |     for (int i = 0; i < 3; ++i) {
+      |     ^~~
+experiments/standards/c99_for.c:4:5: note: use option ‘-std=c99’, ‘-std=gnu99’, ‘-std=c11’ or ‘-std=gnu11’ to compile your code
+
+$ gcc -std=c90 -Wall -Wextra -pedantic-errors experiments/standards/c99_comment.c -o build/standards/feature
+exit=1
+experiments/standards/c99_comment.c: In function ‘main’:
+experiments/standards/c99_comment.c:5:5: error: C++ style comments are not allowed in ISO C90
+    5 |     // Однострочные комментарии стандартизованы начиная с C99.
+      |     ^
+experiments/standards/c99_comment.c:5:5: note: (this will be reported only once per input file)
+
+$ gcc -std=c90 -Wall -Wextra -pedantic-errors experiments/standards/c11_assert.c -o build/standards/feature
+exit=1
+experiments/standards/c11_assert.c:1:1: error: ISO C90 does not support ‘_Static_assert’ [-Wpedantic]
+    1 | _Static_assert(sizeof(char) == 1, "char must occupy one byte");
+      | ^~~~~~~~~~~~~~
+
+$ gcc -std=c90 -Wall -Wextra -pedantic-errors experiments/standards/c23_binary.c -o build/standards/feature
+exit=1
+experiments/standards/c23_binary.c: In function ‘main’:
+experiments/standards/c23_binary.c:5:18: error: binary constants are a C23 feature or GCC extension [-Wpedantic]
+    5 |     int number = 0b100110000;
+      |                  ^~~~~~~~~~~
+
+$ gcc -std=c90 -Wall -Wextra -pedantic-errors experiments/standards/c23_auto.c -o build/standards/feature
+exit=1
+experiments/standards/c23_auto.c: In function ‘main’:
+experiments/standards/c23_auto.c:5:10: error: type defaults to ‘int’ in declaration of ‘inferred_value’ [-Wimplicit-int]
+    5 |     auto inferred_value = 304;
+      |          ^~~~~~~~~~~~~~
+
+$ gcc -std=c99 -Wall -Wextra -Wpedantic experiments/standards/standard_probe.c -o build/standards/probe
+exit=0
+
+$ ./build/standards/probe
+exit=0
+
+$ gcc -std=c99 -Wall -Wextra -pedantic-errors experiments/standards/c99_for.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc -std=c99 -Wall -Wextra -pedantic-errors experiments/standards/c99_comment.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc -std=c99 -Wall -Wextra -pedantic-errors experiments/standards/c11_assert.c -o build/standards/feature
+exit=1
+experiments/standards/c11_assert.c:1:1: error: ISO C99 does not support ‘_Static_assert’ [-Wpedantic]
+    1 | _Static_assert(sizeof(char) == 1, "char must occupy one byte");
+      | ^~~~~~~~~~~~~~
+
+$ gcc -std=c99 -Wall -Wextra -pedantic-errors experiments/standards/c23_binary.c -o build/standards/feature
+exit=1
+experiments/standards/c23_binary.c: In function ‘main’:
+experiments/standards/c23_binary.c:5:18: error: binary constants are a C23 feature or GCC extension [-Wpedantic]
+    5 |     int number = 0b100110000;
+      |                  ^~~~~~~~~~~
+
+$ gcc -std=c99 -Wall -Wextra -pedantic-errors experiments/standards/c23_auto.c -o build/standards/feature
+exit=1
+experiments/standards/c23_auto.c: In function ‘main’:
+experiments/standards/c23_auto.c:5:10: error: type defaults to ‘int’ in declaration of ‘inferred_value’ [-Wimplicit-int]
+    5 |     auto inferred_value = 304;
+      |          ^~~~~~~~~~~~~~
+
+$ gcc -std=c11 -Wall -Wextra -Wpedantic experiments/standards/standard_probe.c -o build/standards/probe
+exit=0
+
+$ ./build/standards/probe
+exit=0
+
+$ gcc -std=c11 -Wall -Wextra -pedantic-errors experiments/standards/c99_for.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc -std=c11 -Wall -Wextra -pedantic-errors experiments/standards/c99_comment.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc -std=c11 -Wall -Wextra -pedantic-errors experiments/standards/c11_assert.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc -std=c11 -Wall -Wextra -pedantic-errors experiments/standards/c23_binary.c -o build/standards/feature
+exit=1
+experiments/standards/c23_binary.c: In function ‘main’:
+experiments/standards/c23_binary.c:5:18: error: binary constants are a C23 feature or GCC extension [-Wpedantic]
+    5 |     int number = 0b100110000;
+      |                  ^~~~~~~~~~~
+
+$ gcc -std=c11 -Wall -Wextra -pedantic-errors experiments/standards/c23_auto.c -o build/standards/feature
+exit=1
+experiments/standards/c23_auto.c: In function ‘main’:
+experiments/standards/c23_auto.c:5:10: error: type defaults to ‘int’ in declaration of ‘inferred_value’ [-Wimplicit-int]
+    5 |     auto inferred_value = 304;
+      |          ^~~~~~~~~~~~~~
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic experiments/standards/standard_probe.c -o build/standards/probe
+exit=0
+
+$ ./build/standards/probe
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -pedantic-errors experiments/standards/c99_for.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -pedantic-errors experiments/standards/c99_comment.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -pedantic-errors experiments/standards/c11_assert.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -pedantic-errors experiments/standards/c23_binary.c -o build/standards/feature
+exit=1
+experiments/standards/c23_binary.c: In function ‘main’:
+experiments/standards/c23_binary.c:5:18: error: binary constants are a C23 feature or GCC extension [-Wpedantic]
+    5 |     int number = 0b100110000;
+      |                  ^~~~~~~~~~~
+
+$ gcc -std=c17 -Wall -Wextra -pedantic-errors experiments/standards/c23_auto.c -o build/standards/feature
+exit=1
+experiments/standards/c23_auto.c: In function ‘main’:
+experiments/standards/c23_auto.c:5:10: error: type defaults to ‘int’ in declaration of ‘inferred_value’ [-Wimplicit-int]
+    5 |     auto inferred_value = 304;
+      |          ^~~~~~~~~~~~~~
+
+$ gcc -std=c23 -Wall -Wextra -Wpedantic experiments/standards/standard_probe.c -o build/standards/probe
+exit=0
+
+$ ./build/standards/probe
+exit=0
+
+$ gcc -std=c23 -Wall -Wextra -pedantic-errors experiments/standards/c99_for.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc -std=c23 -Wall -Wextra -pedantic-errors experiments/standards/c99_comment.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc -std=c23 -Wall -Wextra -pedantic-errors experiments/standards/c11_assert.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc -std=c23 -Wall -Wextra -pedantic-errors experiments/standards/c23_binary.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc -std=c23 -Wall -Wextra -pedantic-errors experiments/standards/c23_auto.c -o build/standards/feature
+exit=0
+
+$ ./build/standards/feature
+exit=0
+
+$ gcc experiments/standards/standard_probe.c -o build/standards/default
+exit=0
+
+$ ./build/standards/default
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -O0 experiments/standards/storage.c -o build/standards/storage
+exit=0
+
+$ ./build/standards/storage
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -O0 experiments/unsafe/uninitialized.c -o build/unsafe/uninitialized_O0
+exit=0
+experiments/unsafe/uninitialized.c: In function ‘main’:
+experiments/unsafe/uninitialized.c:9:5: warning: ‘reals’ is used uninitialized [-Wuninitialized]
+    9 |     printf("char=%d int=%d double=%f\n", (int)chars[0], integers[0], reals[0]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+experiments/unsafe/uninitialized.c:7:12: note: ‘reals’ declared here
+    7 |     double reals[25];
+      |            ^~~~~
+experiments/unsafe/uninitialized.c:9:5: warning: ‘integers’ is used uninitialized [-Wuninitialized]
+    9 |     printf("char=%d int=%d double=%f\n", (int)chars[0], integers[0], reals[0]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+experiments/unsafe/uninitialized.c:6:9: note: ‘integers’ declared here
+    6 |     int integers[25];
+      |         ^~~~~~~~
+experiments/unsafe/uninitialized.c:9:52: warning: ‘chars’ is used uninitialized [-Wuninitialized]
+    9 |     printf("char=%d int=%d double=%f\n", (int)chars[0], integers[0], reals[0]);
+      |                                               ~~~~~^~~
+experiments/unsafe/uninitialized.c:5:10: note: ‘chars’ declared here
+    5 |     char chars[304];
+      |          ^~~~~
+
+$ ./build/unsafe/uninitialized_O0
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -O0 experiments/unsafe/unsequenced.c -o build/unsafe/unsequenced_O0
+exit=0
+experiments/unsafe/unsequenced.c: In function ‘main’:
+experiments/unsafe/unsequenced.c:8:19: warning: operation on ‘b’ may be undefined [-Wsequence-point]
+    8 |     int a = b++ + ++b;
+      |                   ^~~
+experiments/unsafe/unsequenced.c:10:31: warning: operation on ‘i’ may be undefined [-Wsequence-point]
+   10 |     int square = GOOD_SQUARE(i++);
+      |                               ^
+experiments/unsafe/unsequenced.c:3:32: note: in definition of macro ‘GOOD_SQUARE’
+    3 | #define GOOD_SQUARE(x) ((x) * (x))
+      |                                ^
+
+$ ./build/unsafe/unsequenced_O0
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -O0 experiments/unsafe/as_string.c -o build/unsafe/as_string_O0
+exit=0
+experiments/unsafe/as_string.c: In function ‘main’:
+experiments/unsafe/as_string.c:11:21: warning: format ‘%s’ expects argument of type ‘char *’, but argument 2 has type ‘short int *’ [-Wformat=]
+   11 |     printf("short: %s\n", shorts);
+      |                    ~^     ~~~~~~
+      |                     |     |
+      |                     |     short int *
+      |                     char *
+      |                    %hn
+experiments/unsafe/as_string.c:12:19: warning: format ‘%s’ expects argument of type ‘char *’, but argument 2 has type ‘int *’ [-Wformat=]
+   12 |     printf("int: %s\n", integers);
+      |                  ~^     ~~~~~~~~
+      |                   |     |
+      |                   |     int *
+      |                   char *
+      |                  %ls
+experiments/unsafe/as_string.c:13:34: warning: format ‘%s’ expects argument of type ‘char *’, but argument 2 has type ‘long long unsigned int *’ [-Wformat=]
+   13 |     printf("unsigned long long: %s\n", wide);
+      |                                 ~^     ~~~~
+      |                                  |     |
+      |                                  |     long long unsigned int *
+      |                                  char *
+      |                                 %lln
+
+$ ./build/unsafe/as_string_O0
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -O2 experiments/unsafe/uninitialized.c -o build/unsafe/uninitialized_O2
+exit=0
+experiments/unsafe/uninitialized.c: In function ‘main’:
+experiments/unsafe/uninitialized.c:9:5: warning: ‘reals’ is used uninitialized [-Wuninitialized]
+    9 |     printf("char=%d int=%d double=%f\n", (int)chars[0], integers[0], reals[0]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+experiments/unsafe/uninitialized.c:7:12: note: ‘reals’ declared here
+    7 |     double reals[25];
+      |            ^~~~~
+experiments/unsafe/uninitialized.c:9:5: warning: ‘integers’ is used uninitialized [-Wuninitialized]
+    9 |     printf("char=%d int=%d double=%f\n", (int)chars[0], integers[0], reals[0]);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+experiments/unsafe/uninitialized.c:6:9: note: ‘integers’ declared here
+    6 |     int integers[25];
+      |         ^~~~~~~~
+experiments/unsafe/uninitialized.c:9:52: warning: ‘chars’ is used uninitialized [-Wuninitialized]
+    9 |     printf("char=%d int=%d double=%f\n", (int)chars[0], integers[0], reals[0]);
+      |                                               ~~~~~^~~
+experiments/unsafe/uninitialized.c:5:10: note: ‘chars’ declared here
+    5 |     char chars[304];
+      |          ^~~~~
+
+$ ./build/unsafe/uninitialized_O2
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -O2 experiments/unsafe/unsequenced.c -o build/unsafe/unsequenced_O2
+exit=0
+experiments/unsafe/unsequenced.c: In function ‘main’:
+experiments/unsafe/unsequenced.c:8:19: warning: operation on ‘b’ may be undefined [-Wsequence-point]
+    8 |     int a = b++ + ++b;
+      |                   ^~~
+experiments/unsafe/unsequenced.c:10:31: warning: operation on ‘i’ may be undefined [-Wsequence-point]
+   10 |     int square = GOOD_SQUARE(i++);
+      |                               ^
+experiments/unsafe/unsequenced.c:3:32: note: in definition of macro ‘GOOD_SQUARE’
+    3 | #define GOOD_SQUARE(x) ((x) * (x))
+      |                                ^
+
+$ ./build/unsafe/unsequenced_O2
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -Wpedantic -O2 experiments/unsafe/as_string.c -o build/unsafe/as_string_O2
+exit=0
+experiments/unsafe/as_string.c: In function ‘main’:
+experiments/unsafe/as_string.c:11:21: warning: format ‘%s’ expects argument of type ‘char *’, but argument 2 has type ‘short int *’ [-Wformat=]
+   11 |     printf("short: %s\n", shorts);
+      |                    ~^     ~~~~~~
+      |                     |     |
+      |                     |     short int *
+      |                     char *
+      |                    %hn
+experiments/unsafe/as_string.c:12:19: warning: format ‘%s’ expects argument of type ‘char *’, but argument 2 has type ‘int *’ [-Wformat=]
+   12 |     printf("int: %s\n", integers);
+      |                  ~^     ~~~~~~~~
+      |                   |     |
+      |                   |     int *
+      |                   char *
+      |                  %ls
+experiments/unsafe/as_string.c:13:34: warning: format ‘%s’ expects argument of type ‘char *’, but argument 2 has type ‘long long unsigned int *’ [-Wformat=]
+   13 |     printf("unsigned long long: %s\n", wide);
+      |                                 ~^     ~~~~
+      |                                  |     |
+      |                                  |     long long unsigned int *
+      |                                  char *
+      |                                 %lln
+
+$ ./build/unsafe/as_string_O2
+exit=0
+
+$ gcc -std=c17 -Wall -Wextra -pedantic-errors experiments/unsafe/keywords.c -o build/unsafe/keywords
+exit=1
+experiments/unsafe/keywords.c: In function ‘main’:
+experiments/unsafe/keywords.c:3:9: error: expected identifier or ‘(’ before ‘switch’
+    3 |     int switch = 304;
+      |         ^~~~~~
+experiments/unsafe/keywords.c:4:12: error: expected expression before ‘switch’
+    4 |     return switch;
+      |            ^~~~~~
+
+$ gcc -std=c17 -Wall -Wextra -pedantic-errors experiments/unsafe/void_main.c -o build/unsafe/void_main
+exit=1
+experiments/unsafe/void_main.c:1:6: error: return type of ‘main’ is not ‘int’ [-Wmain]
+    1 | void main(void)
+      |      ^~~~
+
+$ gcc -std=c17 -Wall -Wextra -pedantic-errors experiments/unsafe/private_state.c device.c -o build/unsafe/private_state
+exit=1
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccopLDXC.o: warning: relocation against `internal' in read-only section `.text'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccopLDXC.o: in function `main':
+private_state.c:(.text+0x10): undefined reference to `internal'
+/usr/bin/x86_64-linux-gnu-ld.bfd: warning: creating DT_TEXTREL in a PIE
+collect2: error: ld returned 1 exit status
+
+$ ./vpd_lab2
+exit=0
+
+$ ./build/release/vpd_lab2
+exit=0
+
+# Capture raw carriage returns without newline conversion
+$ ./vpd_lab2
+exit=0
+
+$ ./build/release/vpd_lab2
+exit=0
+
+$ ./build/experiments/io
+exit=0
+
+$ ./vpd_lab2 100000
+exit=0
+
+$ ./build/manual/vpd_lab2 100000
+exit=0
+
+$ ./build/cmake/vpd_lab2 100000
+exit=0

@@ -1,0 +1,8 @@
+decimal=304 unsigned=304 octal=460 hex=130/130
+char=C string=MAI304 double=3.040000 address=0x7fff6fb813b4 size=4
+AAA	BBB
+first
+SECOND
+one
+quote: "C" and slash: \
+Enter int, unsigned int and double:

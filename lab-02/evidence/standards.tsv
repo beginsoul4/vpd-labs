@@ -1,0 +1,26 @@
+standard	probe	accepted	output
+C90	c99_for	0	compile error
+C90	c99_comment	0	compile error
+C90	c11_assert	0	compile error
+C90	c23_binary	0	compile error
+C90	c23_auto	0	compile error
+C99	c99_for	1	(no stdout)
+C99	c99_comment	1	C99 comment accepted
+C99	c11_assert	0	compile error
+C99	c23_binary	0	compile error
+C99	c23_auto	0	compile error
+C11	c99_for	1	(no stdout)
+C11	c99_comment	1	C99 comment accepted
+C11	c11_assert	1	(no stdout)
+C11	c23_binary	0	compile error
+C11	c23_auto	0	compile error
+C17	c99_for	1	(no stdout)
+C17	c99_comment	1	C99 comment accepted
+C17	c11_assert	1	(no stdout)
+C17	c23_binary	0	compile error
+C17	c23_auto	0	compile error
+C23	c99_for	1	(no stdout)
+C23	c99_comment	1	C99 comment accepted
+C23	c11_assert	1	(no stdout)
+C23	c23_binary	1	304
+C23	c23_auto	1	304

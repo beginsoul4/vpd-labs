@@ -1,0 +1,3 @@
+experiments/unsafe/void_main.c:1:6: error: return type of ‘main’ is not ‘int’ [-Wmain]
+    1 | void main(void)
+      |      ^~~~

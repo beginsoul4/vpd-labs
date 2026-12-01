@@ -1,0 +1,4 @@
+experiments/standards/c23_auto.c: In function ‘main’:
+experiments/standards/c23_auto.c:5:10: error: type defaults to ‘int’ in declaration of ‘inferred_value’ [-Wimplicit-int]
+    5 |     auto inferred_value = 304;
+      |          ^~~~~~~~~~~~~~

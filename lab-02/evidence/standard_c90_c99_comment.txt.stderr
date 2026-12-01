@@ -1,0 +1,5 @@
+experiments/standards/c99_comment.c: In function ‘main’:
+experiments/standards/c99_comment.c:5:5: error: C++ style comments are not allowed in ISO C90
+    5 |     // Однострочные комментарии стандартизованы начиная с C99.
+      |     ^
+experiments/standards/c99_comment.c:5:5: note: (this will be reported only once per input file)

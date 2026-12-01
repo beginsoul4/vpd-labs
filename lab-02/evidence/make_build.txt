@@ -1,0 +1,23 @@
+mkdir -p build/make
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O0 -MMD -MP -c main.c -o build/make/main.o
+mkdir -p build/release
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O2 main.c device.c timer.c types.c experiments/arrays.c   -o build/release/vpd_lab2
+mkdir -p build/experiments
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O0 experiments/ascii.c -o build/experiments/ascii
+mkdir -p build/experiments
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O0 experiments/io.c -o build/experiments/io
+mkdir -p build/experiments
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O0 experiments/operators.c -o build/experiments/operators
+mkdir -p build/experiments
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O0 experiments/macros.c -o build/experiments/macros
+mkdir -p build/experiments
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O0 experiments/foreach.c -o build/experiments/foreach
+mkdir -p build/experiments
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O0 -DSTANDALONE types.c -o build/experiments/types
+mkdir -p build/experiments
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O0 -DSTANDALONE experiments/arrays.c -o build/experiments/arrays
+mkdir -p build/experiments
+g++ -std=c++11 -Wall -Wextra -Wpedantic foreach.cpp -o build/experiments/foreach_cpp
+mkdir -p build/experiments
+gcc  -std=c17 -Wall -Wextra -Wpedantic -O0 -DDEBUG experiments/macros.c -o build/experiments/macros_debug
+gcc  build/make/main.o build/make/device.o build/make/timer.o build/make/types.o build/make/experiments/arrays.o  -o vpd_lab2

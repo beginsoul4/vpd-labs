@@ -1,0 +1,1 @@
+auto int=304 register int=1

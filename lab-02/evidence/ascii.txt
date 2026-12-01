@@ -1,0 +1,4 @@
+MAI304 (sizeof = 6)
+MAI304 (sizeof = 12)
+MAI304 (sizeof = 24)
+MAI304 (sizeof = 48)

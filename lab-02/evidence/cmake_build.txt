@@ -1,0 +1,7 @@
+[ 33%] Building C object CMakeFiles/vpd_lab2.dir/main.c.o
+[ 33%] Building C object CMakeFiles/vpd_lab2.dir/device.c.o
+[ 50%] Building C object CMakeFiles/vpd_lab2.dir/timer.c.o
+[ 66%] Building C object CMakeFiles/vpd_lab2.dir/types.c.o
+[ 83%] Building C object CMakeFiles/vpd_lab2.dir/experiments/arrays.c.o
+[100%] Linking C executable vpd_lab2
+[100%] Built target vpd_lab2

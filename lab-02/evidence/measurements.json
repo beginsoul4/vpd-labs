@@ -1,0 +1,18 @@
+{
+  "O0": {
+    "count": 240000000,
+    "checksum": "0xFD8C84E7C534E794",
+    "time": 11.0,
+    "clock": 10.728265,
+    "high_resolution": 10.737266,
+    "size": 21432
+  },
+  "O2": {
+    "count": 240000000,
+    "checksum": "0xFD8C84E7C534E794",
+    "time": 3.0,
+    "clock": 2.762312,
+    "high_resolution": 2.763318,
+    "size": 21400
+  }
+}

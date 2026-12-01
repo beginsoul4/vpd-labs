@@ -1,0 +1,4 @@
+experiments/standards/c23_binary.c: In function ‘main’:
+experiments/standards/c23_binary.c:5:18: error: binary constants are a C23 feature or GCC extension [-Wpedantic]
+    5 |     int number = 0b100110000;
+      |                  ^~~~~~~~~~~

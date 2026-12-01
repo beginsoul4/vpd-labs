@@ -1,0 +1,5 @@
+PASS: 13 languages, student number 19.
+Overwrite: 55 lines.
+Append: 110 lines.
+Separate stderr: empty.
+Combined stdout/stderr: successful.

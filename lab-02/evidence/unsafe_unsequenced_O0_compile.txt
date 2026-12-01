@@ -1,0 +1,10 @@
+experiments/unsafe/unsequenced.c: In function ‘main’:
+experiments/unsafe/unsequenced.c:8:19: warning: operation on ‘b’ may be undefined [-Wsequence-point]
+    8 |     int a = b++ + ++b;
+      |                   ^~~
+experiments/unsafe/unsequenced.c:10:31: warning: operation on ‘i’ may be undefined [-Wsequence-point]
+   10 |     int square = GOOD_SQUARE(i++);
+      |                               ^
+experiments/unsafe/unsequenced.c:3:32: note: in definition of macro ‘GOOD_SQUARE’
+    3 | #define GOOD_SQUARE(x) ((x) * (x))
+      |                                ^

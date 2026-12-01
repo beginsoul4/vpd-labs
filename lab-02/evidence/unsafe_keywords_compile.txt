@@ -1,0 +1,7 @@
+experiments/unsafe/keywords.c: In function ‘main’:
+experiments/unsafe/keywords.c:3:9: error: expected identifier or ‘(’ before ‘switch’
+    3 |     int switch = 304;
+      |         ^~~~~~
+experiments/unsafe/keywords.c:4:12: error: expected expression before ‘switch’
+    4 |     return switch;
+      |            ^~~~~~

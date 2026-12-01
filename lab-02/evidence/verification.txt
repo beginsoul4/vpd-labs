@@ -1,0 +1,5 @@
+PASS: Make, manual GCC and CMake give identical checksums.
+PASS: valid/invalid scanf input and workload arguments.
+PASS: five language features across C90/C99/C11/C17/C23.
+PASS: unsafe examples isolated; expected compilation errors recorded.
+PASS: O0 duration is 8..15 seconds; O0/O2 checksum identical.

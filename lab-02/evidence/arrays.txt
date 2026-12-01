@@ -1,0 +1,86 @@
+After zero initialization: char=0 int=0 double=0.0
+chars: array=304, element=1, count=304
+integers: array=100, element=4, count=25
+reals: array=200, element=8, count=25
+sizeof(*whole_array) = 304
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3
+integers[0] = 0
+integers[1] = 1
+integers[2] = 4
+integers[3] = 9
+integers[4] = 16
+integers[5] = 25
+integers[6] = 36
+integers[7] = 49
+integers[8] = 64
+integers[9] = 81
+integers[10] = 100
+integers[11] = 121
+integers[12] = 144
+integers[13] = 169
+integers[14] = 196
+integers[15] = 225
+integers[16] = 256
+integers[17] = 289
+integers[18] = 324
+integers[19] = 361
+integers[20] = 400
+integers[21] = 441
+integers[22] = 484
+integers[23] = 529
+integers[24] = 576
+reals[0] = 0.0
+reals[1] = 0.5
+reals[2] = 1.0
+reals[3] = 1.5
+reals[4] = 2.0
+reals[5] = 2.5
+reals[6] = 3.0
+reals[7] = 3.5
+reals[8] = 4.0
+reals[9] = 4.5
+reals[10] = 5.0
+reals[11] = 5.5
+reals[12] = 6.0
+reals[13] = 6.5
+reals[14] = 7.0
+reals[15] = 7.5
+reals[16] = 8.0
+reals[17] = 8.5
+reals[18] = 9.0
+reals[19] = 9.5
+reals[20] = 10.0
+reals[21] = 10.5
+reals[22] = 11.0
+reals[23] = 11.5
+reals[24] = 12.0

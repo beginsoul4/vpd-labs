@@ -1,0 +1,110 @@
+===== C =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: C | Control: 5776
+===== C++ =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: C++ | Control: 5776
+===== Python =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: Python | Control: 5776
+English name words: 1
+===== JavaScript =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: JavaScript | Control: 5776
+English name length: 5
+===== TypeScript =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: TypeScript | Control: 5776
+===== Java =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: Java | Control: 5776
+===== C# =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: C# | Control: 5776
+===== F# =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: F# | Control: 5776
+English name letters without spaces: 5
+===== Go =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: Go | Control: 5776
+===== Rust =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: Rust | Control: 5776
+Formed student_id: М3О-104БВ-26/19
+===== Bash =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: Bash | Control: 5776
+English name words: 1
+===== Prolog =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: Prolog | Control: 5776
+===== Assembler (Linux x86-64) =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+===== C =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: C | Control: 5776
+===== C++ =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: C++ | Control: 5776
+===== Python =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: Python | Control: 5776
+English name words: 1
+===== JavaScript =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: JavaScript | Control: 5776
+English name length: 5
+===== TypeScript =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: TypeScript | Control: 5776
+===== Java =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: Java | Control: 5776
+===== C# =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: C# | Control: 5776
+===== F# =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: F# | Control: 5776
+English name letters without spaces: 5
+===== Go =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: Go | Control: 5776
+===== Rust =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: Rust | Control: 5776
+Formed student_id: М3О-104БВ-26/19
+===== Bash =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: Bash | Control: 5776
+English name words: 1
+===== Prolog =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
+Привет, 304! Это Панаитов Павел Ильич, номер 19, группа М3О-104БВ-26!
+Student ID: М3О-104БВ-26/19 | Language: Prolog | Control: 5776
+===== Assembler (Linux x86-64) =====
+Hello to 304 from Pavel, number 19, group М3О-104БВ-26!
